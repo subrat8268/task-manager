@@ -125,6 +125,7 @@ export default function Dashboard() {
   };
 
   const handleDragEnd = async ({ active, over }) => {
+    const originalStatus = activeTask?.status;
     setActiveTask(null);
     if (!over) return;
 
@@ -137,10 +138,8 @@ export default function Dashboard() {
     const overStatus = getStatusById(overId) || getColumnOfTask(overId);
     if (!overStatus) return;
 
-    const oldStatus = getColumnOfTask(activeId);
-
     // Reorder within same column
-    if (overStatus === oldStatus && activeId !== overId) {
+    if (overStatus === originalStatus && activeId !== overId) {
       setTasks(prev => {
         const col = prev.filter(t => t.status === overStatus);
         const rest = prev.filter(t => t.status !== overStatus);
@@ -152,7 +151,7 @@ export default function Dashboard() {
     }
 
     // Cross-column move — persist to API
-    if (task.status !== overStatus) {
+    if (originalStatus && originalStatus !== overStatus) {
       try {
         const { data } = await api.put(`/tasks/${activeId}`, { status: overStatus });
         setTasks(prev => prev.map(t => t.id === activeId ? data.task : t));
