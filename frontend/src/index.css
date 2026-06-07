@@ -1,0 +1,527 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===================================================
+   NOTION DESIGN SYSTEM — TOKEN DEFINITIONS
+   Source: DESIGN.md
+   =================================================== */
+
+:root {
+  /* Brand Colors */
+  --color-primary:        #0075de;   /* Notion Blue — CTAs, links, focus */
+  --color-primary-active: #005bab;   /* Pressed Blue */
+  --color-secondary:      #213183;   /* Deep Indigo — hero band */
+
+  /* Surfaces */
+  --color-canvas:         #ffffff;   /* White — cards, panels, nav */
+  --color-canvas-soft:    #f6f5f4;   /* Warm Paper — page background */
+  --color-surface:        #ffffff;
+  --color-hairline:       #e6e6e6;   /* 1px borders */
+
+  /* Text */
+  --color-ink:            #000000;   /* Near-black headings */
+  --color-ink-secondary:  #31302e;   /* Warm Charcoal — body/footer */
+  --color-ink-muted:      #615d59;   /* Stone — muted copy */
+  --color-ink-faint:      #a39e98;   /* Ash — captions, placeholders */
+
+  /* Sticker Palette (decoration only) */
+  --color-accent-sky:     #62aef0;
+  --color-accent-purple:  #d6b6f6;
+  --color-accent-pink:    #ff64c8;
+  --color-accent-orange:  #dd5b00;
+  --color-accent-teal:    #2a9d99;
+  --color-accent-green:   #1aae39;
+
+  /* Radius Scale */
+  --rounded-xs:   4px;
+  --rounded-sm:   5px;
+  --rounded-md:   8px;
+  --rounded-lg:   12px;
+  --rounded-xl:   16px;
+  --rounded-full: 9999px;
+
+  /* Spacing (8px base) */
+  --space-xxs: 4px;
+  --space-xs:  8px;
+  --space-sm:  12px;
+  --space-md:  16px;
+  --space-lg:  24px;
+  --space-xl:  28px;
+  --space-xxl: 32px;
+
+  /* Elevation */
+  --shadow-soft:
+    rgba(0,0,0,0.01) 0 0.175px 1.041px,
+    rgba(0,0,0,0.02) 0 0.8px 2.925px,
+    rgba(0,0,0,0.027) 0 2.025px 7.847px,
+    rgba(0,0,0,0.04) 0 4px 18px;
+  --shadow-elevated:
+    rgba(0,0,0,0.01) 0 0.175px 1.041px,
+    rgba(0,0,0,0.02) 0 0.8px 2.925px,
+    rgba(0,0,0,0.027) 0 2.025px 7.847px,
+    rgba(0,0,0,0.04) 0 4px 18px,
+    rgba(0,0,0,0.05) 0 23px 52px;
+}
+
+/* ===================================================
+   BASE
+   =================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Inter', -apple-system, system-ui, 'Segoe UI', Helvetica, Arial, sans-serif;
+  font-feature-settings: 'lnum', 'locl';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-canvas-soft);
+  color: var(--color-ink-secondary);
+  line-height: 1.5;
+}
+
+/* ===================================================
+   PAGE SHELLS
+   =================================================== */
+
+/* Auth pages — deep indigo "night" hero (colors.secondary) */
+.bg-auth-page {
+  min-height: 100vh;
+  background-color: var(--color-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+/* Dashboard — warm paper canvas */
+.bg-dashboard-page {
+  min-height: 100vh;
+  background-color: var(--color-canvas-soft);
+}
+
+/* ===================================================
+   NAVBAR
+   =================================================== */
+
+.navbar {
+  background-color: var(--color-canvas);
+  border-bottom: 1px solid var(--color-hairline);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+/* ===================================================
+   AUTH CARD  (ex-auth-form-card pattern)
+   White surface, rounded-lg, soft shadow, padding-lg
+   =================================================== */
+
+.auth-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xxl);
+  box-shadow: var(--shadow-elevated);
+  width: 100%;
+  max-width: 420px;
+}
+
+/* ===================================================
+   INPUTS  (text-input spec)
+   White, 1px #e6e6e6 border, rounded-xs, 6px pad
+   Focus: soft shadow
+   =================================================== */
+
+.input-field {
+  display: block;
+  width: 100%;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  border: 1px solid #ddd;
+  border-radius: var(--rounded-xs);
+  padding: 6px var(--space-xs);
+  font-size: 15px;          /* body-sm */
+  font-family: inherit;
+  line-height: 1.33;
+  outline: none;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.input-field::placeholder { color: var(--color-ink-faint); }
+
+.input-field:focus {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-soft);
+}
+
+select.input-field option {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+/* ===================================================
+   BUTTONS
+   =================================================== */
+
+/* button-primary — pill CTA (rounded-full, Notion blue) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xxs);
+  padding: 9px 20px;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.5;
+  border-radius: var(--rounded-full);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.12s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn-primary:hover  { background-color: #0068c7; }
+.btn-primary:active { background-color: var(--color-primary-active); transform: scale(0.96); }
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* button-utility — nav/utility (rounded-md, white, hairline border) */
+.btn-utility {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: 4px 14px;
+  background-color: var(--color-canvas);
+  color: var(--color-ink-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  line-height: 1.5;
+  border-radius: var(--rounded-md);
+  border: 1px solid var(--color-hairline);
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.btn-utility:hover { background-color: var(--color-canvas-soft); border-color: #d0d0d0; }
+
+/* Dangerous/ghost */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: 4px var(--space-xs);
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 14px;
+  font-weight: 400;
+  font-family: inherit;
+  border: none;
+  border-radius: var(--rounded-sm);
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.btn-ghost:hover { background-color: #f0efee; color: var(--color-ink); }
+
+/* ===================================================
+   KANBAN BOARD
+   =================================================== */
+
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+}
+
+@media (max-width: 900px) {
+  .kanban-board { grid-template-columns: 1fr; }
+}
+
+/* Column — white surface, hairline, rounded-lg, soft shadow */
+.kanban-column {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  min-height: 320px;
+}
+
+.kanban-column.drag-over {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(0,117,222,0.15), var(--shadow-soft);
+}
+
+/* Column header — flat hairline bottom */
+.column-header {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid var(--color-hairline);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.column-header-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--rounded-full);
+  flex-shrink: 0;
+}
+
+.dot-todo     { background-color: var(--color-ink-faint); }
+.dot-progress { background-color: var(--color-accent-orange); }
+.dot-done     { background-color: var(--color-accent-green); }
+
+.column-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  flex: 1;
+}
+
+.column-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-ink-faint);
+  background-color: var(--color-canvas-soft);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-full);
+  padding: 1px 7px;
+}
+
+/* Column body */
+.column-body {
+  padding: var(--space-sm);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+/* ===================================================
+   TASK CARD  (feature-card spec)
+   White, rounded-lg 12px, padding-lg, flat hairline
+   =================================================== */
+
+.task-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-md);
+  cursor: grab;
+  transition: box-shadow 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  user-select: none;
+  position: relative;
+}
+
+.task-card:hover {
+  box-shadow: var(--shadow-soft);
+  border-color: #d0d0d0;
+}
+
+.task-card.is-dragging {
+  cursor: grabbing;
+  box-shadow: var(--shadow-elevated);
+  border-color: var(--color-primary);
+  transform: rotate(1.5deg) scale(1.02);
+  z-index: 999;
+}
+
+/* Task card actions — hidden until hover */
+.task-card-actions {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.task-card:hover .task-card-actions { opacity: 1; }
+
+.task-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: var(--rounded-sm);
+  background: transparent;
+  color: var(--color-ink-faint);
+  cursor: pointer;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.task-action-btn:hover { background-color: var(--color-canvas-soft); color: var(--color-ink); }
+.task-action-btn.delete:hover { background-color: #fff0f0; color: #c0392b; }
+
+/* ===================================================
+   BADGES (badge-pill spec)
+   White surface, primary text, pill, eyebrow type
+   Priority uses sticker palette for color
+   =================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--rounded-full);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.33;
+  letter-spacing: 0.005em;
+  border: 1px solid;
+}
+
+.badge-high {
+  background-color: #fff4f0;
+  color: var(--color-accent-orange);
+  border-color: #fde0cc;
+}
+
+.badge-medium {
+  background-color: #f5f0ff;
+  color: #7c4dff;
+  border-color: #e0d4ff;
+}
+
+.badge-low {
+  background-color: #f0faf2;
+  color: #1a8a30;
+  border-color: #c2e8cb;
+}
+
+/* ===================================================
+   MODAL  (ex-modal-card spec)
+   White, rounded-lg, elevated shadow, padding-lg
+   =================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-md);
+}
+
+.modal-card {
+  background-color: var(--color-canvas);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xxl);
+  box-shadow: var(--shadow-elevated);
+  width: 100%;
+  max-width: 440px;
+  position: relative;
+  animation: modal-enter 0.2s cubic-bezier(0.16,1,0.3,1) forwards;
+}
+
+@keyframes modal-enter {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+/* ===================================================
+   PROGRESS BAR
+   =================================================== */
+
+.progress-track {
+  height: 3px;
+  background-color: var(--color-hairline);
+  border-radius: var(--rounded-full);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: var(--color-primary);
+  border-radius: var(--rounded-full);
+  transition: width 0.6s ease;
+}
+
+/* ===================================================
+   MISC UTILITIES
+   =================================================== */
+
+.label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-ink-secondary);
+  margin-bottom: 5px;
+}
+
+.text-ink        { color: var(--color-ink); }
+.text-ink-sec    { color: var(--color-ink-secondary); }
+.text-ink-muted  { color: var(--color-ink-muted); }
+.text-ink-faint  { color: var(--color-ink-faint); }
+.text-primary    { color: var(--color-primary); }
+
+.divider {
+  height: 1px;
+  background-color: var(--color-hairline);
+  margin: var(--space-md) 0;
+}
+
+/* Add-task button inside column */
+.add-task-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xxs);
+  padding: var(--space-xs) var(--space-sm);
+  color: var(--color-ink-faint);
+  font-size: 14px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--rounded-sm);
+  width: 100%;
+  text-align: left;
+  transition: background-color 0.1s ease, color 0.1s ease;
+  margin-top: 2px;
+}
+
+.add-task-row:hover {
+  background-color: var(--color-canvas-soft);
+  color: var(--color-ink-muted);
+}
+
+/* Empty state */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xxl) var(--space-md);
+  color: var(--color-ink-faint);
+  font-size: 14px;
+  text-align: center;
+  flex: 1;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-hairline); border-radius: var(--rounded-full); }
+::-webkit-scrollbar-thumb:hover { background: #d0d0d0; }
